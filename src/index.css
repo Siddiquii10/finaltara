@@ -1,0 +1,201 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+:root {
+    --background: 220 25% 98%;
+    --foreground: 240 10% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 240 10% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 10% 15%;
+
+    --primary: 262 83% 58%;
+    --primary-foreground: 0 0% 100%;
+    
+    --secondary: 217 91% 60%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 220 15% 95%;
+    --muted-foreground: 240 5% 50%;
+
+    --accent: 340 82% 52%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 15% 92%;
+    --input: 220 15% 92%;
+    --ring: 262 83% 58%;
+
+    --radius: 1rem;
+
+    --emotion-happy: 48 96% 53%;
+    --emotion-sad: 221 83% 53%;
+    --emotion-neutral: 220 9% 46%;
+    --emotion-excited: 340 82% 52%;
+    --emotion-calm: 217 91% 60%;
+    
+    --gradient-primary: linear-gradient(135deg, hsl(262 83% 58%) 0%, hsl(217 91% 60%) 50%, hsl(340 82% 52%) 100%);
+    --gradient-secondary: linear-gradient(180deg, hsl(262 83% 58% / 0.1) 0%, transparent 100%);
+    --gradient-emotion: linear-gradient(135deg, hsl(217 91% 60%) 0%, hsl(340 82% 52%) 100%);
+    --glow-primary: 0 0 60px hsla(262 83% 58% / 0.4), 0 0 30px hsla(217 91% 60% / 0.3);
+    --glow-accent: 0 0 40px hsla(340 82% 52% / 0.5);
+    
+    --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  }
+
+  .dark {
+    --background: 240 15% 6%;
+    --foreground: 220 20% 95%;
+
+    --card: 240 12% 10%;
+    --card-foreground: 220 20% 95%;
+
+    --popover: 240 12% 10%;
+    --popover-foreground: 220 20% 95%;
+
+    --primary: 262 83% 58%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 217 91% 60%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 240 12% 15%;
+    --muted-foreground: 220 10% 65%;
+
+    --accent: 340 82% 52%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 240 12% 18%;
+    --input: 240 12% 18%;
+    --ring: 262 83% 58%;
+    
+    --emotion-happy: 48 96% 53%;
+    --emotion-sad: 221 83% 60%;
+    --emotion-neutral: 220 9% 55%;
+    --emotion-excited: 340 82% 52%;
+    --emotion-calm: 217 91% 60%;
+    
+    --gradient-primary: linear-gradient(135deg, hsl(262 83% 58%) 0%, hsl(217 91% 60%) 50%, hsl(340 82% 52%) 100%);
+    --gradient-secondary: linear-gradient(180deg, hsl(262 83% 58% / 0.15) 0%, transparent 100%);
+    --gradient-emotion: linear-gradient(135deg, hsl(217 91% 60%) 0%, hsl(340 82% 52%) 100%);
+    --glow-primary: 0 0 80px hsla(262 83% 58% / 0.5), 0 0 40px hsla(217 91% 60% / 0.4);
+    --glow-accent: 0 0 50px hsla(340 82% 52% / 0.6);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+}
+
+@layer utilities {
+  .gradient-primary {
+    background: var(--gradient-primary);
+  }
+  
+  .gradient-secondary {
+    background: var(--gradient-secondary);
+  }
+  
+  .gradient-emotion {
+    background: var(--gradient-emotion);
+  }
+  
+  .glow-primary {
+    box-shadow: var(--glow-primary);
+  }
+  
+  .glow-accent {
+    box-shadow: var(--glow-accent);
+  }
+  
+  .animate-glow {
+    animation: glow 2s ease-in-out infinite;
+  }
+  
+  @keyframes glow {
+    0%, 100% {
+      opacity: 1;
+      filter: brightness(1);
+    }
+    50% {
+      opacity: 0.8;
+      filter: brightness(1.2);
+    }
+  }
+  
+  .animate-slide-up {
+    animation: slideUp 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  
+  @keyframes slideUp {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  .animate-pulse-subtle {
+    animation: pulseSubtle 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+  
+  @keyframes pulseSubtle {
+    0%, 100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.7;
+    }
+  }
+  
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+  
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+  
+  .animate-scale-in {
+    animation: scaleIn 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  }
+  
+  @keyframes scaleIn {
+    from {
+      opacity: 0;
+      transform: scale(0.8);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+}
